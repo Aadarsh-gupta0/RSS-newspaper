@@ -1,9 +1,18 @@
 // --- CONFIGURATION ---
 const API_KEY = '953f0a404f66453180269093e345e511';
-const API_URL = `https://newsapi.org/v2/top-headlines?country=us&category=technology&pageSize=20&apiKey=${API_KEY}`;
+// Base URL for API
+const BASE_URL = `https://newsapi.org/v2/everything?language=en&sortBy=publishedAt&apiKey=${API_KEY}`;
 
-// Mock data used if API fails or for "Load More" simulation
+// Category Mappings (Map Nav text to API queries)
+const CATEGORIES = {
+    'Nexus': 'future+technology',
+    'Culture': 'pop+culture+trends',
+    'Systems': 'artificial+intelligence+computing',
+    'Aesthetics': 'design+art+digital+aesthetics'
+};
+
 const MOCK_DATA = [
+    // ... (Mock Data) ...
     {
         title: "Neon Nights: The Return of Cyber Aesthetics",
         desc: "Why everyone is obsessed with glowing lights and dark interfaces again.",
@@ -49,6 +58,9 @@ const MOCK_DATA = [
 ];
 
 const grid = document.getElementById('bento-grid');
+const navLinks = document.querySelectorAll('nav a');
+const heroTitle = document.querySelector('.hero-title');
+const heroTag = document.querySelector('.hero-tag');
 
 // --- RENDER FUNCTION ---
 function renderCard(article, index) {
@@ -91,11 +103,18 @@ function renderCard(article, index) {
 }
 
 // --- FETCH LOGIC ---
-async function fetchNews() {
-    grid.innerHTML = '<p style="color:white; padding:20px; font-family:monospace;">INITIALIZING_DATALINK...</p>';
+async function fetchNews(category = 'Nexus') {
+    // 1. UI Updates
+    grid.innerHTML = '<p style="color:var(--accent-neon); padding:20px; font-family:monospace; font-size:1.5rem;">INITIALIZING_DATALINK [ ' + category.toUpperCase() + ' ]...</p>';
+
+    if (heroTag) heroTag.textContent = `SECTION: ${category.toUpperCase()}`;
+
+    // 2. Build Query
+    const query = CATEGORIES[category] || 'technology';
+    const url = `${BASE_URL}&q=${query}`;
 
     try {
-        const response = await fetch(API_URL);
+        const response = await fetch(url);
         if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
 
         const data = await response.json();
@@ -121,21 +140,49 @@ async function fetchNews() {
     } catch (error) {
         console.error("Fetch failed, using mock data", error);
         grid.innerHTML = '';
-        // If API fails, fall back to cool mock data
-        MOCK_DATA.forEach((item, idx) => {
+
+        // Filter Mock Data if API fails
+        const mockFiltered = category === 'Nexus' ? MOCK_DATA : MOCK_DATA.filter(i => {
+            if (category === 'Culture') return i.cat === 'Culture' || i.cat === 'Journalism' || i.cat === 'Music';
+            if (category === 'Systems') return i.cat === 'Systems' || i.cat === 'Tech';
+            if (category === 'Aesthetics') return i.cat === 'Aesthetics' || i.cat === 'Style';
+            return true;
+        });
+
+        mockFiltered.forEach((item, idx) => {
             grid.appendChild(renderCard(item, idx));
         });
     }
 }
 
+// --- EVENT LISTENERS ---
+// Nav Clicks
+if (navLinks) {
+    navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+
+            // Update Active Class
+            navLinks.forEach(l => l.classList.remove('active'));
+            link.classList.add('active');
+
+            // Fetch Content
+            const categoryName = link.textContent;
+            fetchNews(categoryName);
+        });
+    });
+}
+
 // Init
-document.addEventListener('DOMContentLoaded', fetchNews);
+document.addEventListener('DOMContentLoaded', () => fetchNews('Nexus'));
 
 // Infinite Scroll Simulation / Load More
-document.getElementById('load-more-btn').addEventListener('click', () => {
-    // Just add more mock items for infinite feel
-    const newItems = MOCK_DATA.sort(() => 0.5 - Math.random()).slice(0, 3);
-    newItems.forEach((item, idx) => {
-        grid.appendChild(renderCard(item, idx));
+const moreBtn = document.getElementById('load-more-btn');
+if (moreBtn) {
+    moreBtn.addEventListener('click', () => {
+        const newItems = MOCK_DATA.sort(() => 0.5 - Math.random()).slice(0, 3);
+        newItems.forEach((item, idx) => {
+            grid.appendChild(renderCard(item, idx));
+        });
     });
-});
+}
