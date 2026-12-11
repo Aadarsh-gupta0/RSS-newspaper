@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#d4d2c7" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="400" fill="#e8e6dc"/>
+  <rect width="800" height="400" fill="url(#grid)"/>
+  <rect x="36" y="36" width="728" height="328" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+  <line x1="36" y1="96" x2="764" y2="96" stroke="#1a1a1a" stroke-width="1.5"/>
+  <text x="56" y="75" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="28" fill="#1a1a1a">SCOPE // ARCHIVE</text>
+  <text x="744" y="74" text-anchor="end" font-family="monospace" font-size="14" fill="#555555">EDITION_PAPER</text>
+  <rect x="56" y="128" width="220" height="180" fill="#dcd9cd" stroke="#1a1a1a" stroke-width="1"/>
+  <line x1="56" y1="128" x2="276" y2="308" stroke="#b8b5a8" stroke-width="1"/>
+  <line x1="276" y1="128" x2="56" y2="308" stroke="#b8b5a8" stroke-width="1"/>
+  <rect x="304" y="132" width="420" height="18" fill="#1a1a1a" opacity="0.85"/>
+  <rect x="304" y="166" width="360" height="12" fill="#555555" opacity="0.5"/>
+  <rect x="304" y="192" width="390" height="12" fill="#555555" opacity="0.5"/>
+  <rect x="304" y="218" width="310" height="12" fill="#555555" opacity="0.5"/>
+  <text x="304" y="294" font-family="monospace" font-size="13" fill="#555555">[ VISUAL_ASSET_UNAVAILABLE // FALLBACK_RENDERED ]</text>
+</svg>

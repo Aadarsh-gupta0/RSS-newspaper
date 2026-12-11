@@ -61,6 +61,35 @@ const grid = document.getElementById('bento-grid');
 const navLinks = document.querySelectorAll('nav a');
 const heroTitle = document.querySelector('.hero-title');
 const heroTag = document.querySelector('.hero-tag');
+const heroBg = document.querySelector('.hero-bg');
+
+const FALLBACK_IMAGES = {
+    paper: 'assets/fallback-paper.svg',
+    tech: 'assets/fallback-tech.svg'
+};
+
+if (heroBg) {
+    heroBg.addEventListener('error', () => {
+        heroBg.style.display = 'none';
+    }, { once: true });
+}
+
+function createCardImage(src, altText, styleType) {
+    const img = document.createElement('img');
+    const fallbackSrc = FALLBACK_IMAGES[styleType] || FALLBACK_IMAGES.tech;
+
+    img.alt = altText;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.addEventListener('error', () => {
+        if (img.getAttribute('src') !== fallbackSrc) {
+            img.src = fallbackSrc;
+        }
+    }, { once: true });
+
+    img.src = src || fallbackSrc;
+    return img;
+}
 
 // --- RENDER FUNCTION ---
 function renderCard(article, index) {
@@ -71,32 +100,46 @@ function renderCard(article, index) {
     const isSpan = (index % 5 === 0); // Every 5th item spans 2 columns
 
     card.className = `card style-${styleType} ${isSpan ? 'span-2' : ''} animate-enter`;
-    card.style.animationDelay = `${index * 100}ms`; // Staggered animation
+    card.style.animationDelay = `${Math.min(index, 12) * 80}ms`;
+    card.tabIndex = 0;
 
-    // Open link simulation/actual link
-    card.addEventListener('click', () => {
-        const link = article.url || ('https://google.com/search?q=' + article.title);
-        window.open(link, '_blank');
+    const openArticle = () => {
+        const link = article.url || (`https://google.com/search?q=${encodeURIComponent(article.title || 'technology news')}`);
+        window.open(link, '_blank', 'noopener,noreferrer');
+    };
+
+    card.addEventListener('click', openArticle);
+    card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openArticle();
+        }
     });
 
+    const content = document.createElement('div');
+    content.className = 'content';
+
+    const titleEl = document.createElement('h3');
+    titleEl.textContent = article.title || 'Untitled Story';
+
+    const metaEl = document.createElement('div');
+    metaEl.className = 'meta';
+
+    const img = createCardImage(article.img, article.title || 'Article visual', styleType);
+
     if (styleType === 'paper') {
-        card.innerHTML = `
-            <img src="${article.img}" alt="img" onerror="this.src='https://images.unsplash.com/photo-1504711434969-e33886168f5c?q=80&w=800'">
-            <div class="content">
-                <div class="meta">/// ${article.cat}</div>
-                <h3>${article.title}</h3>
-                <p>${article.desc || 'No description available for this story.'}</p>
-            </div>
-        `;
+        metaEl.textContent = `/// ${article.cat || 'Editorial'}`;
+
+        const descEl = document.createElement('p');
+        descEl.textContent = article.desc || 'No description available for this story.';
+
+        content.append(metaEl, titleEl, descEl);
+        card.append(img, content);
     } else {
-        // Tech Style
-        card.innerHTML = `
-            <div class="content">
-                <h3>${article.title}</h3>
-                <div class="meta">SYS_Category: ${article.cat}</div>
-            </div>
-            <img src="${article.img}" alt="img" onerror="this.src='https://images.unsplash.com/photo-1555680202-c86f0e12f086?q=80&w=800'">
-        `;
+        metaEl.textContent = `SYS_Category: ${article.cat || 'Systems'}`;
+
+        content.append(titleEl, metaEl);
+        card.append(content, img);
     }
 
     return card;
@@ -118,19 +161,23 @@ async function fetchNews(category = 'Nexus') {
         if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
 
         const data = await response.json();
-        const articles = data.articles;
+        const articles = Array.isArray(data.articles) ? data.articles : [];
 
-        // Transform API data to our App format
+        // Transform API data to our App format (allow articles without urlToImage to use fallback)
         const transformedArticles = articles
-            .filter(a => a.urlToImage) // Only items with images
+            .filter(a => a && a.title && a.title !== '[Removed]')
             .map(a => ({
                 title: a.title,
                 desc: a.description,
                 img: a.urlToImage,
-                cat: a.source.name,
+                cat: (a.source && a.source.name) ? a.source.name : category,
                 url: a.url,
                 type: null // Let renderCard decide random style
             }));
+
+        if (transformedArticles.length === 0) {
+            throw new Error('No articles returned from API');
+        }
 
         grid.innerHTML = '';
         transformedArticles.forEach((item, idx) => {
@@ -163,8 +210,12 @@ if (navLinks) {
             e.preventDefault();
 
             // Update Active Class
-            navLinks.forEach(l => l.classList.remove('active'));
+            navLinks.forEach(l => {
+                l.classList.remove('active');
+                l.removeAttribute('aria-current');
+            });
             link.classList.add('active');
+            link.setAttribute('aria-current', 'page');
 
             // Fetch Content
             const categoryName = link.textContent;
@@ -180,7 +231,7 @@ document.addEventListener('DOMContentLoaded', () => fetchNews('Nexus'));
 const moreBtn = document.getElementById('load-more-btn');
 if (moreBtn) {
     moreBtn.addEventListener('click', () => {
-        const newItems = MOCK_DATA.sort(() => 0.5 - Math.random()).slice(0, 3);
+        const newItems = [...MOCK_DATA].sort(() => 0.5 - Math.random()).slice(0, 3);
         newItems.forEach((item, idx) => {
             grid.appendChild(renderCard(item, idx));
         });

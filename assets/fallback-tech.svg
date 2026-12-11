@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400">
+  <defs>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00ff9d" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#bd00ff" stop-opacity="0.25"/>
+    </linearGradient>
+    <pattern id="cybergrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#222229" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="400" fill="#0d0d11"/>
+  <rect width="800" height="400" fill="url(#cybergrid)"/>
+  <rect width="800" height="400" fill="url(#accent)" opacity="0.45"/>
+  <rect x="32" y="32" width="736" height="336" fill="none" stroke="#33333d" stroke-width="1.5"/>
+  <path d="M 32 72 L 72 32 M 728 32 L 768 72 M 32 328 L 72 368 M 728 368 L 768 328" stroke="#00ff9d" stroke-width="2"/>
+  <circle cx="400" cy="185" r="54" fill="none" stroke="#bd00ff" stroke-width="2" stroke-dasharray="8 6"/>
+  <circle cx="400" cy="185" r="28" fill="none" stroke="#00ff9d" stroke-width="2"/>
+  <text x="400" y="285" text-anchor="middle" font-family="monospace" font-size="16" letter-spacing="3" fill="#00ff9d">SIGNAL_STREAM // IMAGE_OFFLINE</text>
+  <text x="400" y="315" text-anchor="middle" font-family="monospace" font-size="12" fill="#8a8a99">SCOPE_NET_FALLBACK_NODE</text>
+</svg>
