@@ -2,15 +2,16 @@
 
 **SCOPE** is a next-generation news aggregator that defies standard web design. It merges brutalist "Cyber-Tech" aesthetics with high-end "Editorial Paper" design to create an eclectic, maximialist browsing experience.
 
-![Design Preview](https://via.placeholder.com/800x400?text=SCOPE+Preview)
+![Design Preview](assets/hero-bg.jpg)
 
 ## 🚀 Features
 
-- **Eclectic Hybrid Design**: Cards are randomly assigned a "Paper" (Serif, light) or "Tech" (Mono, dark neon) style, creating a unique visual rhythm.
-- **Dynamic Bento Grid**: A responsive grid layout where content spans and shifts based on importance.
-- **Real-Time API Integration**: Fetches live news from [NewsAPI](https://newsapi.org/) (configurable).
-- **Infinite Scroll Simulation**: "Load More" button seamlessly adds content without page reloads.
-- **Micro-Interactions**: Hover effects, marquee scrolling, and smooth entry animations.
+- **Readable, High-Contrast Typography**: Uses clearly visible font pairings — `Playfair Display` (serif) for editorial headlines, `Inter` (sans-serif) for clean article summaries, and `Space Mono` (monospace) for tags and technical metadata — ensuring strong readability across both dark and light surfaces.
+- **Priority-Focused Bento Grid**: Uses a responsive Bento Grid layout (`grid-auto-flow: dense`) for listing news, where priority articles (`span-2`) expand across two columns so key news stories cover more space and stand out clearly.
+- **Eclectic Hybrid Design**: Cards alternate between "Paper" (Serif, light `#f0f0e8`) and "Tech" (Mono, dark `#111` with neon accents) styles for clear visual separation and rhythm.
+- **Resilient Media & Fallbacks**: Includes a local hero banner (`assets/hero-bg.jpg`) and local SVG card fallbacks (`assets/fallback-paper.svg`, `assets/fallback-tech.svg`) when third-party article thumbnails fail to load.
+- **Real-Time API Integration**: Fetches live news from [NewsAPI](https://newsapi.org/) (configurable), with filtered mock archive fallback.
+- **Infinite Scroll Simulation**: `[ LOAD_MORE_DATA ]` button seamlessly appends additional archive stories without page reloads.
 - **Category Navigation**: Filter news by *Nexus* (Tech), *Culture*, *Systems* (AI), and *Aesthetics* (Design).
 
 ## 🛠 Tech Stack
@@ -40,10 +41,10 @@
 
 ## 🎨 Design Philosophy
 
-The design is a reaction against modern minimalism. It embraces:
-- **Contrast**: Serif vs Monospace.
-- **Chaos**: Staggered grids vs Aligned text.
-- **Nostalgia**: Y2K aesthetics vs Current Gen tech.
+The design pairs bold visual contrast with practical readability:
+- **Typography & Legibility**: Clearly visible type hierarchy combining `Playfair Display`, `Inter`, and `Space Mono` so headlines, descriptions, and metadata remain easy to scan.
+- **Bento Grid Hierarchy**: Priority news cards span two columns to dedicate larger visual space to featured articles while keeping secondary stories compact in a dense grid.
+- **Contrast & Nostalgia**: Light editorial paper cards juxtaposed against dark Y2K/cyber-tech surfaces.
 
 ## 📄 License
 
