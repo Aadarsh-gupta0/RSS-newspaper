@@ -14,6 +14,20 @@
 - **Infinite Scroll Simulation**: `[ LOAD_MORE_DATA ]` button seamlessly appends additional archive stories without page reloads.
 - **Category Navigation**: Filter news by *Nexus* (Tech), *Culture*, *Systems* (AI), and *Aesthetics* (Design).
 
+## 🔄 News Pipeline & Architecture Status
+
+![News Pipeline Diagram](assets/rss-pipeline.png)
+
+> **Implementation Note**: The diagram above illustrates a full RSS ingestion loop. Below is how each step maps to the current codebase in `app.js`:
+
+| Pipeline Step | Status in Project | Current Implementation (`app.js`) |
+| :--- | :--- | :--- |
+| **RSS Links / Get next link** | Not implemented | Uses a static `CATEGORIES` keyword map (`Nexus`, `Culture`, `Systems`, `Aesthetics`) instead of an RSS feed URL store. |
+| **Fetch RSS** | Replaced by NewsAPI JSON | `fetchNews(category)` queries the NewsAPI `/v2/everything` JSON endpoint (with a local `MOCK_DATA` fallback). |
+| **Parse RSS** | Not implemented | Consumes JSON directly via `response.json()`; no XML/RSS feed parser is present. |
+| **Transform Content** | **Implemented** | `fetchNews()` filters removed entries and maps `articles` into `{ title, desc, img, cat, url, type }`, then `renderCard()` builds safe DOM cards. |
+| **Store if content hash does not exist** | Not implemented | No content hashing, deduplication, or persistent database storage; switching categories re-renders `#bento-grid` in memory. |
+
 ## 🛠 Tech Stack
 
 - **HTML5**: Semantic structure with a window-frame container.
